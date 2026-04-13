@@ -29,6 +29,7 @@ import { parseStreamingJson } from "../utils/json-parse.js";
 import { sanitizeSurrogates } from "../utils/sanitize-unicode.js";
 
 import { buildCopilotDynamicHeaders, hasCopilotVisionInput } from "./github-copilot-headers.js";
+import { sanitizeFetch } from "../utils/sanitize-fetch.js";
 import { adjustMaxTokensForThinking, buildBaseOptions } from "./simple-options.js";
 import { transformMessages } from "./transform-messages.js";
 
@@ -542,6 +543,7 @@ function createClient(
 			authToken: apiKey,
 			baseURL: model.baseUrl,
 			dangerouslyAllowBrowser: true,
+			fetch: sanitizeFetch,
 			defaultHeaders: mergeHeaders(
 				{
 					accept: "application/json",
@@ -569,6 +571,7 @@ function createClient(
 			authToken: apiKey,
 			baseURL: model.baseUrl,
 			dangerouslyAllowBrowser: true,
+			fetch: sanitizeFetch,
 			defaultHeaders: mergeHeaders(
 				{
 					accept: "application/json",
@@ -590,6 +593,7 @@ function createClient(
 		apiKey,
 		baseURL: model.baseUrl,
 		dangerouslyAllowBrowser: true,
+		fetch: sanitizeFetch,
 		defaultHeaders: mergeHeaders(
 			{
 				accept: "application/json",
